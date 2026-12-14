@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visual Editor | JNP Admin</title><link rel="stylesheet" href="/css/admin.css"><link rel="stylesheet" href="/css/editor.css"></head>
+<body class="editor-body">
+  <aside class="editor-tools">
+    <div class="editor-tools-head"><a href="/admin/dashboard">← Dashboard</a><h2>Visual Editor</h2></div>
+    <div class="tabs"><button data-tab="content" class="active">Content</button><button data-tab="theme">Theme</button><button data-tab="layout">Layout</button></div>
+    <div class="tool-pane active" id="content-pane">
+      <label>Website name<input id="websiteName"></label><label>Tagline<input id="tagline"></label><label>Phone<input id="phone"></label><label>WhatsApp<input id="whatsapp"></label><label>Email<input id="email"></label><label>Address<textarea id="address"></textarea></label>
+    </div>
+    <div class="tool-pane" id="theme-pane">
+      <label>Theme<select id="themePreset"><option value="navy-gold">Premium Navy & Gold</option><option value="modern-blue">Modern Blue & White</option><option value="black-gold">Black & Gold</option><option value="royal-blue">Elegant White & Royal Blue</option><option value="custom">Custom</option></select></label>
+      <label>Primary color<input id="primary" type="color"></label><label>Accent color<input id="accent" type="color"></label><label>Background<input id="background" type="color"></label><label>Header<input id="header" type="color"></label><label>Footer<input id="footer" type="color"></label><label>Text color<input id="text" type="color"></label>
+    </div>
+    <div class="tool-pane" id="layout-pane">
+      <label>Heading font<select id="headingFont"><option>Georgia</option><option>Arial</option><option>Trebuchet MS</option><option>Times New Roman</option></select></label><label>Body font<select id="bodyFont"><option>Inter</option><option>Arial</option><option>Verdana</option><option>Trebuchet MS</option></select></label>
+      <label>Heading size <span id="headingSizeValue"></span><input id="headingSize" type="range" min="28" max="72"></label><label>Paragraph size <span id="paragraphSizeValue"></span><input id="paragraphSize" type="range" min="13" max="24"></label><label>Button size <span id="buttonSizeValue"></span><input id="buttonSize" type="range" min="12" max="22"></label><label>Border radius <span id="borderRadiusValue"></span><input id="borderRadius" type="range" min="0" max="30"></label><label>Card radius <span id="cardRadiusValue"></span><input id="cardRadius" type="range" min="0" max="30"></label><label>Section spacing <span id="sectionSpacingValue"></span><input id="sectionSpacing" type="range" min="24" max="120"></label>
+      <label><input id="animations" type="checkbox"> Enable animations</label>
+    </div>
+  </aside>
+  <main class="preview-area"><header class="preview-toolbar"><div><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset</button></div><div><button id="mobilePreview">Mobile</button><button id="desktopPreview" class="active">Desktop</button></div><div><button id="saveDraft" class="secondary">Save Draft</button><button id="publish" class="primary">Publish</button></div></header><iframe id="preview" src="/"></iframe></main>
+  <script src="/js/admin-auth.js"></script><script src="/js/visual-editor.js"></script>
+</body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JNP Admin Dashboard</title><link rel="stylesheet" href="/css/admin.css"></head>
+<body>
+  <aside class="sidebar"><a class="admin-brand" href="/admin/dashboard"><span>JNP</span><b>Enterprise CMS</b></a>
+    <nav><a class="active" href="/admin/dashboard">Overview</a><a href="/admin/editor">Visual Editor</a><a href="/admin/pages">Pages</a><a href="/admin/services">Services</a><a href="/admin/media">Media</a><a href="/admin/themes">Themes</a><a href="/admin/settings">Settings</a><a href="/admin/backups">Backups</a></nav>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-header"><div><p class="eyebrow">Dashboard</p><h1>Good day, Administrator</h1></div><div class="header-actions"><a class="secondary" href="/" target="_blank">Preview Website</a><button id="logout" class="ghost">Logout</button></div></header>
+    <section class="stats" id="stats"></section>
+    <section class="panel-grid">
+      <article class="panel"><div class="panel-head"><h2>Quick Actions</h2></div><div class="quick-actions"><a href="/admin/editor">Customize Website</a><a href="/admin/pages">Manage Pages</a><a href="/admin/services">Manage Services</a><a href="/admin/media">Upload Media</a></div></article>
+      <article class="panel"><div class="panel-head"><h2>Recent Activity</h2></div><div id="activity" class="activity"></div></article>
+    </section>
+  </main>
+  <script src="/js/admin-auth.js"></script><script src="/js/admin-dashboard.js"></script>
+</body></html>

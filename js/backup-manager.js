@@ -1,0 +1,5 @@
+async function loadBackups(){const r=await api("/api/admin/backups");const items=await r.json();document.getElementById("backup-list").innerHTML=items.map(i=>`<tr><td>${i.filename}</td><td>${new Date(i.created_at).toLocaleString()}</td><td><a class="secondary" href="/api/admin/backups/${i.id}/download">Download</a> <button onclick="restoreBackup(${i.id})">Restore</button> <button onclick="deleteBackup(${i.id})">Delete</button></td></tr>`).join("")}
+window.restoreBackup=async id=>{if(!confirm("Restore this backup? Current content will be replaced."))return;const r=await api(`/api/admin/backups/${id}/restore`,{method:"POST",body:{}});alert(r.ok?"Backup restored":"Restore failed")};
+window.deleteBackup=async id=>{if(!confirm("Delete this backup?"))return;await api(`/api/admin/backups/${id}`,{method:"DELETE",body:{}});loadBackups()};
+document.getElementById("create-backup").addEventListener("click",async()=>{const r=await api("/api/admin/backups",{method:"POST",body:{}});if(r.ok)loadBackups();else alert("Backup failed")});
+loadBackups();
